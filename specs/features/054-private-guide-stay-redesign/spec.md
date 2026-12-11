@@ -76,6 +76,9 @@ est accessible depuis le Guide logement (amendement PO du 2026-10-03) ; la vidé
   italique, la commune, et 3 stats (Voyageurs, Chambres, Surface) quand elles
   sont connues ; puis 4 tuiles 2×2 : **Arrivée** (fond `#111111`, « Dès [heure] »),
   **Wi‑Fi**, **Guide logement**, **Départ** (« n sur m faits »).
+  *(Amendement PO du 2026-12-11)* : la tuile **Départ** est remplacée par
+  **Sortir** (« Nos coups de cœur »), qui ouvre les Coups de cœur. L'écran
+  Départ reste dans le code mais n'est plus accessible depuis l'accueil.
 - **AC-01-03**: Given l'onglet Séjour, When des lieux sont mis en avant, Then un
   carrousel « Nos coups de cœur » (cartes 160 px, réduites de 20 % le 2026-10-02) affiche les lieux sélectionnés
   et « Tout voir » ouvre l'onglet Guide. *(Amendé par le PO le 2026-10-02 :

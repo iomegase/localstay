@@ -110,6 +110,8 @@ export const en: GuideMessages = {
     arrivalFrom: (hour: string) => `From ${hour}`,
     departure: 'Departure',
     departureProgress: (done: number, total: number) => `${done} of ${total} done`,
+    goingOut: 'Going out',
+    goingOutSubtitle: 'Our favourites',
     houseGuide: 'House',
     houseGuideSubtitle: 'guide',
     stats: {

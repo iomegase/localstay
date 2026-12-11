@@ -56,7 +56,7 @@ describe('054 US-01 — stay home, navigation, Wi-Fi and help', () => {
     expect(screen.getByRole('button', { name: 'Réglages et infos' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('AC-01-02: renders the hero, stats and the four tiles', () => {
+  it('AC-01-02: renders the hero, stats and the four tiles (Sortir instead of Départ)', () => {
     const onNavigate = jest.fn()
     const onOpenWifi = jest.fn()
     render(
@@ -86,15 +86,17 @@ describe('054 US-01 — stay home, navigation, Wi-Fi and help', () => {
     expect(within(stats).getByText('52 m²')).toBeInTheDocument()
 
     const arrival = screen.getByRole('button', { name: /arrivée.*dès 16 h/i })
-    const departure = screen.getByRole('button', { name: /départ.*1 sur 2 faits/i })
+    // Décision PO du 2026-12-11 : la tuile Départ est remplacée par « Sortir » (Coups de cœur).
+    const goingOut = screen.getByRole('button', { name: /sortir.*nos coups de cœur/i })
+    expect(screen.queryByRole('button', { name: /départ/i })).not.toBeInTheDocument()
     expect(arrival.querySelector('svg.lucide-log-in')).toBeInTheDocument()
-    expect(departure.querySelector('svg.lucide-log-out')).toBeInTheDocument()
+    expect(goingOut.querySelector('svg.lucide-heart')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /arrivée/i }))
     fireEvent.click(screen.getByRole('button', { name: /guide.*du logement/i }))
-    fireEvent.click(screen.getByRole('button', { name: /départ/i }))
+    fireEvent.click(screen.getByRole('button', { name: /sortir/i }))
     fireEvent.click(screen.getByRole('button', { name: /wi-fi/i }))
-    expect(onNavigate.mock.calls.map(call => call[0])).toEqual(['arrival', 'rules', 'departure'])
+    expect(onNavigate.mock.calls.map(call => call[0])).toEqual(['arrival', 'rules', 'favorites'])
     expect(onOpenWifi).toHaveBeenCalled()
   })
 
@@ -110,7 +112,7 @@ describe('054 US-01 — stay home, navigation, Wi-Fi and help', () => {
         transportEntry={<GuideTransportRow onOpen={jest.fn()} />}
       />,
     )
-    for (const name of [/arrivée/i, /wi-fi/i, /guide.*du logement/i, /départ/i, /se déplacer/i, /vidéo du logement/i]) {
+    for (const name of [/arrivée/i, /wi-fi/i, /guide.*du logement/i, /sortir/i, /se déplacer/i, /vidéo du logement/i]) {
       const button = screen.getByRole('button', { name })
       expect(button).toHaveClass('p-3', 'tracking-[-0.025em]')
       const icon = button.querySelector('svg')

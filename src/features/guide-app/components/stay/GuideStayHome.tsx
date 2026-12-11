@@ -3,14 +3,13 @@
 import {
   BedDouble,
   BookOpen,
+  Heart,
   LogIn,
-  LogOut,
   UsersRound,
   Wifi,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { GuideLodgingVideoButton } from "@/features/guide-app/components/GuideLodgingVideoButton";
-import { departureTasks } from "@/features/guide-app/lib/fixed-lodging-content";
 import type {
   GuideLodging,
   GuidePoi,
@@ -51,7 +50,6 @@ export type StayPoiCard = BentoPoi &
 export function GuideStayHome<P extends StayPoiCard>({
   lodging,
   pois,
-  departureDone,
   onNavigate,
   onOpenWifi,
   onOpenPoi,
@@ -109,7 +107,6 @@ export function GuideStayHome<P extends StayPoiCard>({
       }
       return { poi, display: poi };
     });
-  const departureTotal = departureTasks(lodging.departureInstructions).length;
   const stats = [
     lodging.stats.guests !== null
       ? {
@@ -224,11 +221,22 @@ export function GuideStayHome<P extends StayPoiCard>({
           subtitle={m.home.houseGuideSubtitle}
           onClick={() => onNavigate("rules")}
         />
+        {/*
+          Décision PO du 2026-12-11 : la tuile « Départ » est retirée de l'accueil
+          et remplacée par « Sortir », qui ouvre les Coups de cœur.
+          Seule la tuile disparaît : l'écran Départ (GuideDepartureView, checklist,
+          signal « Je suis parti·e ») reste dans le code mais n'est plus accessible
+          depuis cet écran. Ancienne tuile, pour la remettre si besoin :
+            <StayTile icon={LogOut} title={m.home.departure}
+              subtitle={m.home.departureProgress(departureDone, departureTotal)}
+              onClick={() => onNavigate("departure")} />
+          Écart avec la spec 054 (AC-01, 4 tuiles dont Départ) : à reporter dans la spec.
+        */}
         <StayTile
-          icon={LogOut}
-          title={m.home.departure}
-          subtitle={m.home.departureProgress(departureDone, departureTotal)}
-          onClick={() => onNavigate("departure")}
+          icon={Heart}
+          title={m.home.goingOut}
+          subtitle={m.home.goingOutSubtitle}
+          onClick={() => onNavigate("favorites")}
         />
       </section>
 

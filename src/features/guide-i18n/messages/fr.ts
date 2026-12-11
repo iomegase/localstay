@@ -113,6 +113,8 @@ export const fr = {
     arrivalFrom: (hour: string) => `Dès ${hour}`,
     departure: 'Départ',
     departureProgress: (done: number, total: number) => `${done} sur ${total} faits`,
+    goingOut: 'Sortir',
+    goingOutSubtitle: 'Nos coups de cœur',
     houseGuide: 'Guide',
     houseGuideSubtitle: 'Du logement',
     stats: {
