@@ -660,7 +660,7 @@ export function CustomizationForm({
             </DndContext>
           </Card>
 
-          <Card title="Mes coups de cœur" description="Jusqu’à 5 adresses mises en avant par catégorie, avec votre mot.">
+          <Card title="Mes coups de cœur" description="Jusqu’à 10 adresses mises en avant par catégorie, avec votre mot.">
             <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-100">
               {orderedCategories.map(category => {
                 const categoryPois = pois.filter(poi => poi.category_id === category.id)

@@ -35,14 +35,15 @@ describe('guide customization validation — 012', () => {
     })).toBe(false)
   })
 
-  it('BR-03: enforces maximum 5 featured POIs per category', () => {
-    expect(() => groupFeaturedPoisByCategory([
-      { poi_id: '1', category_id: 'restaurants', sort_order: 0 },
-      { poi_id: '2', category_id: 'restaurants', sort_order: 1 },
-      { poi_id: '3', category_id: 'restaurants', sort_order: 2 },
-      { poi_id: '4', category_id: 'restaurants', sort_order: 3 },
-      { poi_id: '5', category_id: 'restaurants', sort_order: 4 },
-      { poi_id: '6', category_id: 'restaurants', sort_order: 5 },
-    ])).toThrow('FEATURED_POI_LIMIT_EXCEEDED')
+  // Spec 012 BR-03 (amendement PO 2026-12-11) : 10 par catégorie (5 auparavant).
+  const restaurants = (count: number) =>
+    Array.from({ length: count }, (_, i) => ({ poi_id: String(i + 1), category_id: 'restaurants', sort_order: i }))
+
+  it('BR-03: accepts up to 10 featured POIs per category', () => {
+    expect(() => groupFeaturedPoisByCategory(restaurants(10))).not.toThrow()
+  })
+
+  it('BR-03: enforces maximum 10 featured POIs per category', () => {
+    expect(() => groupFeaturedPoisByCategory(restaurants(11))).toThrow('FEATURED_POI_LIMIT_EXCEEDED')
   })
 })

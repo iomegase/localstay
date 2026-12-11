@@ -9,7 +9,8 @@ import {
 
 const GUIDE_RADIUS_KM = 30
 
-const FEATURED_POI_LIMIT_PER_CATEGORY = 5
+// Spec 012 BR-03 (amendement PO 2026-12-11) : 10 coups de cœur par catégorie locale (5 auparavant).
+export const FEATURED_POI_LIMIT_PER_CATEGORY = 10
 
 /** Limite d'un commentaire de recommandation owner : 300 mots. */
 export const OWNER_NOTE_MAX_WORDS = 300

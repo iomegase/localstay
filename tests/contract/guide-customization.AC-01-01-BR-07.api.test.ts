@@ -107,6 +107,25 @@ describe('GET/PUT /api/dashboard/lodgings/[id]/customization — 012', () => {
     expect(input.trash_location).toBe('Place du marché')
   })
 
+  it('012 BR-11 (PO 2026-12-11) : jusqu’à 200 coups de cœur par requête, 201 refusés', async () => {
+    mockSaveCustomization.mockResolvedValue(responseBody)
+    const featured = (count: number) =>
+      Array.from({ length: count }, (_, i) => ({ poi_id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, sort_order: i }))
+
+    const ok = await PUT(
+      makeRequest('PUT', { category_order: [], featured_pois: featured(200) }),
+      { params: Promise.resolve({ id: 'lodging-1' }) },
+    )
+    expect(ok.status).toBe(200)
+
+    const tooMany = await PUT(
+      makeRequest('PUT', { category_order: [], featured_pois: featured(201) }),
+      { params: Promise.resolve({ id: 'lodging-1' }) },
+    )
+    expect(tooMany.status).toBe(400)
+    expect((await tooMany.json()).error.code).toBe('INVALID_BODY')
+  })
+
   it('077 AC-03-04 : infos du point de tri limitées à 500 caractères', async () => {
     const res = await PUT(
       makeRequest('PUT', { trash_info: 'a'.repeat(501), category_order: [], featured_pois: [] }),

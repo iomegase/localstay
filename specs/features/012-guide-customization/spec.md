@@ -54,7 +54,7 @@ Un Owner peut personnaliser l'expérience affichée aux Tourists de son logement
 
 #### Acceptance Criteria
 
-- **AC-02-01**: Given la liste des POI d'une catégorie, When l'Owner en sélectionne jusqu'à 5 comme favoris, Then ces POI apparaissent dans la page `/nos-recommandations` pour les Tourists de ce logement, et les groupes inter-villes dont la City commence par "Les" affichent un titre contracté en "Aux" (ex. "Aux Contamines-Montjoie")
+- **AC-02-01**: Given la liste des POI d'une catégorie, When l'Owner en sélectionne jusqu'à 10 comme favoris *(5 avant l'amendement PO du 2026-12-11)*, Then ces POI apparaissent dans la page `/nos-recommandations` pour les Tourists de ce logement, et les groupes inter-villes dont la City commence par "Les" affichent un titre contracté en "Aux" (ex. "Aux Contamines-Montjoie")
 - **AC-02-02**: Given un POI favori local ou inter-ville, When l'Owner saisit un commentaire personnel facultatif, Then le commentaire est sauvegardé avec la recommandation et affiché sur `/nos-recommandations` ainsi que sur la fiche publique du logement
 - **AC-02-03**: Given les recommandations, When un Tourist arrive sans `?lodging=[id]`, Then le guide standard s'affiche sans personnalisation
 - **AC-02-04**: Given l'Owner saisit un commentaire sur un POI favori, When il modifie le texte, Then un compteur de mots affiche la progression sur 300 mots et la sauvegarde est refusée au-delà de cette limite
@@ -99,7 +99,7 @@ Un Owner peut personnaliser l'expérience affichée aux Tourists de son logement
 
 - **BR-01**: La personnalisation est par Lodging — pas par Owner global
 - **BR-02**: Sans `?lodging=[id]` dans l'URL, le guide standard s'affiche (pas de personnalisation)
-- **BR-03**: Pour la City du Lodging, maximum 5 POI favoris par catégorie. Pour chaque autre City, maximum 5 POI favoris toutes catégories confondues.
+- **BR-03**: Pour la City du Lodging, maximum 10 POI favoris par catégorie *(amendement PO du 2026-12-11 ; 5 auparavant)*. Pour chaque autre City, maximum 5 POI favoris toutes catégories confondues (inchangé).
 - **BR-04**: Un Featured POI peut conserver un commentaire personnel facultatif `owner_note`, limité à 300 mots. Aucun rating `owner_rating` n'est conservé.
 - **BR-05**: Le message d'accueil est limité à 400 mots
 - **BR-06**: La personnalisation n'ajoute pas de POI inexistants — elle filtre, réordonne et met en avant les POI déjà en base
@@ -107,7 +107,7 @@ Un Owner peut personnaliser l'expérience affichée aux Tourists de son logement
 - **BR-08**: Un POI favori local ou inter-ville doit exister, être actif et ne pas être soft-deleted. Son bucket est dérivé par `poi.city_id === lodging.city_id` : local si vrai, "ailleurs" sinon.
 - **BR-09**: Les recommandations inter-villes ne modifient jamais le périmètre géographique du Guide de la City. Elles sont exposées uniquement dans les surfaces dédiées aux recommandations Owner, y compris le bloc contextuel de leur fiche POI quand le séjour actif correspond.
 - **BR-10**: Si `category_order` contient des slugs inconnus, inactifs ou sans POI visible, ces slugs sont isolés dans `ignored_category_slugs` et ne sont pas sauvegardés. Les catégories valides restantes sont sauvegardées ; aucun statut de Category n'est modifié par cette spec.
-- **BR-11**: `featured_pois` accepte au maximum 100 entrées par requête comme limite technique, tout en appliquant les limites métier de 5 favoris par catégorie locale et de 5 favoris par autre City
+- **BR-11**: `featured_pois` accepte au maximum 200 entrées par requête comme limite technique *(100 avant l'amendement PO du 2026-12-11, devenue trop basse avec 10 favoris × ~11 catégories)*, tout en appliquant les limites métier de 10 favoris par catégorie locale et de 5 favoris par autre City
 - **BR-12**: Si un `lodging` valide est actif, le guide public de la City reste complet : les catégories et listes POI ne sont jamais filtrées exclusivement sur `featured_pois`. Les `featured_pois` sont visibles dans `/nos-recommandations`, sur la fiche publique du logement et, pour leur seul commentaire contextuel, sur leur fiche POI.
 - **BR-13**: L'upload image Owner est autorisé pour les photos de logement. Les images sont validées côté serveur, limitées à 5 Mo et stockées dans le bucket `guide-photos`. Lorsqu’une image est convertie en WebP, son orientation EXIF est appliquée aux pixels avant l’encodage afin que le fichier stocké ne dépende plus de cette métadonnée.
 - **BR-14**: Les libellés publics utilisent le nom produit MyStay.

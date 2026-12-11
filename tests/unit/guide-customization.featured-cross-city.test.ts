@@ -33,8 +33,8 @@ describe('validateFeaturedPois — cross-city', () => {
     ).rejects.toThrow(/ville/i)
   })
 
-  it('still enforces 5 per category for local POIs', async () => {
-    const rows = Array.from({ length: 6 }, (_, i) => poiRow(`p${i}`, 'cityA', 'cat1'))
+  it('enforces 10 per category for local POIs (spec 012 BR-03, PO 2026-12-11)', async () => {
+    const rows = Array.from({ length: 11 }, (_, i) => poiRow(`p${i}`, 'cityA', 'cat1'))
     jest.mocked(prisma.pointOfInterest.findMany).mockResolvedValue(rows as never)
     await expect(
       validateFeaturedPois(lodging as never, rows.map((r, i) => ({ poi_id: r.id, sort_order: i }))),

@@ -770,14 +770,14 @@ export async function validateFeaturedPois(
 
   if (validated.length === 0) return []
 
-  // Bucket local → max 5 par catégorie (règle inchangée).
+  // Bucket local → max 10 par catégorie (spec 012 BR-03, PO 2026-12-11).
   const localForLimit = validated
     .filter(item => item.city_id === lodging.city_id)
     .map(({ city_id: _city_id, ...rest }) => rest)
   try {
     groupFeaturedPoisByCategory(localForLimit)
   } catch {
-    raise('FEATURED_POI_LIMIT_EXCEEDED', 'Maximum 5 POI mis en avant par categorie')
+    raise('FEATURED_POI_LIMIT_EXCEEDED', 'Maximum 10 POI mis en avant par categorie')
   }
 
   // Bucket ailleurs → max 5 par ville (toutes catégories confondues).

@@ -159,7 +159,8 @@ const thingToKnowSchema = z.object({
 // Spec 077 : message d'accueil, bacs et texte « déchets » retirés (ignorés s'ils sont envoyés).
 const customizationSchema = z.object({
   category_order: z.array(z.string().min(1)).default([]),
-  featured_pois: z.array(featuredPoiSchema).max(100).default([]),
+  // Spec 012 BR-11 (PO 2026-12-11) : limite technique portée à 200 (10 par catégorie × ~11 catégories + autres villes).
+  featured_pois: z.array(featuredPoiSchema).max(200).default([]),
   // Spec 012 — Infos pratiques et photo logement
   cover_photo_url: imageUrlSchema,
   presentation_video_url: youtubeUrlSchema,
@@ -214,7 +215,7 @@ function mapCustomizationError(error: unknown): NextResponse {
   }
 
   if (code === 'FEATURED_POI_LIMIT_EXCEEDED') {
-    return errorResponse('FEATURED_POI_LIMIT_EXCEEDED', 'Maximum 5 POI mis en avant par categorie', 400)
+    return errorResponse('FEATURED_POI_LIMIT_EXCEEDED', 'Maximum 10 POI mis en avant par categorie', 400)
   }
 
   if (code === 'INVALID_FEATURED_POI') {
