@@ -205,6 +205,25 @@ menu Partager. Le guide installé s'ouvre ensuite seul, sans le navigateur.
 
 Tests : unit (détection navigateur) + integration (contenu du modal).
 
+## Amendement A2 — Guide en portrait (APPROUVÉ, 2026-12-11)
+
+> Statut de l'amendement : **approved** (PO, 2026-12-11).
+
+Constat PO : les photos et vidéos du guide sont prises en portrait ; le guide
+doit rester affiché en portrait. Le web ne permet pas de bloquer la rotation
+partout (iPhone : jamais ; Android : seulement le guide installé).
+
+- **AC-04-01**: Given le guide installé, When le manifest du logement est servi,
+  Then il demande l'orientation `portrait` (héritée du manifest du site).
+- **AC-04-02**: Given une page `/sejour/*` sur un petit écran tenu à
+  l'horizontale (paysage, hauteur ≤ 500 px), When elle s'affiche, Then un écran
+  plein recouvre le guide avec une icône de téléphone et « Tournez votre
+  téléphone » / « Le guide s'affiche en mode portrait. » (EN : « Rotate your
+  phone » / « The guide is shown in portrait mode. »). En portrait, sur tablette
+  ou ordinateur, il reste masqué. Règle en CSS uniquement (media query), sans JS.
+
+Tests : unit (manifest, AC-04-01) + integration (écran de rotation, AC-04-02).
+
 ## Acceptance Criteria
 
 | Criterion | Test type |
@@ -214,6 +233,8 @@ Tests : unit (détection navigateur) + integration (contenu du modal).
 | AC-01-03, AC-01-04, AC-01-05, AC-01-06 | integration (composant) |
 | AC-02-01, AC-02-02, AC-02-03 | unit (stratégie de cache du SW) + e2e |
 | AC-03-01, AC-03-02, AC-03-03, AC-03-04 | unit (règle d'expiration) + integration |
+| AC-04-01 | unit (manifest) |
+| AC-04-02 | integration (écran de rotation) |
 
 ## Out of Scope
 

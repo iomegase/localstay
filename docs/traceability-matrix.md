@@ -1583,6 +1583,8 @@ Validation 051 : TypeScript, ESLint ciblé et Prisma validate réussis. Suite é
 Précision de traçabilité 055 AC-03-01 (PO 2026-10-04) : sous-titre Se déplacer en `text-xs` dans `src/features/transport/components/GuideTransportView.tsx`. Vérification ESLint ciblée.
 
 | `059-guide-pwa` | US-02 | AC-02-02 | Hydratation cohérente sous next dev : service worker sans interception/pré-cache en développement ; nouvelle version du cache statique. | `public/sw.js`<br>`src/features/guide-pwa/components/GuidePwaRuntime.tsx` | `tests/unit/guide-pwa.AC-02.service-worker.test.ts` | Implemented |
+| `059-guide-pwa` | Guide PWA | US-01 (amendement A2, PO 2026-12-11) | AC-04-01 — guide installé demandé en portrait : le manifest du logement hérite de `orientation: portrait` du manifest du site | `src/features/guide-pwa/lib/manifest.ts`<br>`src/app/manifest.ts` | `tests/unit/guide-pwa.AC-01-01.lodging-manifest.test.ts` | Implemented |
+| `059-guide-pwa` | Guide PWA | US-01 (amendement A2, PO 2026-12-11) | AC-04-02 — écran « Tournez votre téléphone » sur `/sejour/*` en paysage (hauteur ≤ 500 px), CSS uniquement, FR/EN | `src/features/guide-pwa/components/GuideRotateNotice.tsx`<br>`src/app/(public)/sejour/layout.tsx`<br>`src/features/guide-i18n/messages/fr.ts`<br>`src/features/guide-i18n/messages/en.ts` | `tests/integration/guide-pwa.AC-04-02.rotate-notice.test.tsx`<br>`tests/unit/seo-public-private.AC-01-01.private-metadata.test.ts` | Implemented |
 
 ## 061 — Guide privé bilingue FR / EN, phase 1 (2026-10-04)
 

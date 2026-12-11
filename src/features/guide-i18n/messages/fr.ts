@@ -262,6 +262,10 @@ export const fr = {
     },
     userDistance: (distance: string) => `À ${distance} de votre position`,
   },
+  rotate: {
+    body: 'Le guide s\'affiche en mode portrait.',
+    title: 'Tournez votre téléphone',
+  },
   search: {
     clear: 'Vider la recherche',
     noResult: (query: string) => `Aucun lieu ne correspond à « ${query} ».`,

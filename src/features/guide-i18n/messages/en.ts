@@ -259,6 +259,10 @@ export const en: GuideMessages = {
     },
     userDistance: (distance: string) => `${distance} from your location`,
   },
+  rotate: {
+    body: 'The guide is shown in portrait mode.',
+    title: 'Rotate your phone',
+  },
   search: {
     clear: 'Clear search',
     noResult: (query: string) => `No place matches “${query}”.`,
