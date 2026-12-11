@@ -107,6 +107,7 @@
 | AC-04-01 | Side menu catégories sur `/map` avec "Tous", icône, couleur, compteur, sélecteur de fond de carte lisible, pin logement discret et mini-card photo au survol/focus si coordonnées disponibles | `src/app/(public)/map/page.tsx`<br>`src/app/(public)/map/_components/GuestMap.tsx` | `tests/unit/guest-map.category-filter.test.tsx` | ✅ done |
 | AC-04-02 | Sélection catégorie filtre les markers et recentre la carte sans compteur flottant de lieux recommandés | `src/app/(public)/map/_components/GuestMap.tsx` | `tests/unit/guest-map.category-filter.test.tsx` | ✅ done |
 | AC-04-03 | Retour à "Tous" restaure tous les markers sans nouveau fetch | `src/app/(public)/map/_components/GuestMap.tsx` | `tests/unit/guest-map.category-filter.test.tsx` | ✅ done |
+| UI Behaviour — pin logement (précision PO 2026-12-11) | Carte du guide privé : halo rose pulsant autour de la maison, coupé si `prefers-reduced-motion`, maison au-dessus des markers POI | `src/features/guide-app/components/GuideMapView.tsx` | `tests/integration/private-guide-map.AC-02-01-03.markers-preview.test.tsx` | Implemented |
 
 ---
 

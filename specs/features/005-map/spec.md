@@ -165,6 +165,7 @@ AC-02-01 à AC-02-03 ne s'appliquent pas à la liste publique `/decouvrir`.
 - Les markers hors Category active sont retirés de la carte ; au retour sur "Tous", tous les markers reviennent.
 - La carte se recentre sur les POI visibles quand le filtre change.
 - En mode séjour actif, si le Lodging possède des coordonnées géocodées, `/map` affiche un pin logement discret et pulsant, visuellement distinct des markers POI et sans interaction popup. Au survol ou focus du pin logement, une mini-card blanche affiche la photo du logement si disponible et le nom du Lodging.
+  *(Précision PO du 2026-12-11, carte du guide privé `GuideMapView`)* : le pulse est un halo rose `#DB2777` autour de la maison (pas de clignotement), supprimé si l'appareil demande moins d'animations (`prefers-reduced-motion`) ; la maison s'affiche au-dessus des markers POI.
 - Le sélecteur de fond de carte `Plan / IGN / Satellite` est affiché comme un contrôle segmenté lisible : l'option active possède un contraste texte/fond explicite, et les états hover restent limités aux options inactives.
 
 ---

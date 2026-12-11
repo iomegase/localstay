@@ -68,6 +68,11 @@ describe('private GuideMapView marker and preview regressions', () => {
     expect(
       screen.getByLabelText(`Position du logement ${demoLodging.name}`),
     ).toBeInTheDocument()
+    // Spec 005 (pin logement pulsant) — PO 2026-12-11 : halo rose qui pulse, coupé si moins d'animations.
+    const halo = screen.getByTestId('guide-lodging-pin-halo')
+    expect(halo).toHaveClass('animate-ping', 'motion-reduce:hidden', 'bg-[#DB2777]/60')
+    expect(halo).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByTestId('guide-lodging-pin').querySelector('svg.lucide-house, svg.lucide-home')).not.toBeNull()
     expect(
       screen.getAllByRole('button', { name: /sélectionner /i }),
     ).toHaveLength(demoPois.length)

@@ -397,16 +397,35 @@ export function GuideMapView({
             />
           </Source>
         )}
+        {/*
+          Spec 005 (pin logement pulsant, distinct des POI) — PO 2026-12-11 : halo rose qui pulse
+          autour de la maison pour la repérer d'un coup d'œil (pas de clignotement : plus doux et
+          accessible ; halo coupé si l'appareil demande moins d'animations). La maison passe
+          au-dessus des marqueurs POI (z-10) pour ne jamais être cachée.
+        */}
         <Marker
           longitude={lodging.longitude}
           latitude={lodging.latitude}
           anchor="bottom"
+          className="z-10"
         >
           <span
-            className="grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-slate-900 text-white shadow-lg"
+            data-testid="guide-lodging-pin"
+            className="relative grid h-9 w-9 place-items-center"
             aria-label={m.map.lodgingPosition(lodging.name)}
           >
-            <Home className="h-4 w-4" aria-hidden="true" />
+            <span
+              data-testid="guide-lodging-pin-halo"
+              aria-hidden="true"
+              className="absolute inset-0 animate-ping rounded-full bg-[#DB2777]/60 motion-reduce:hidden"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -inset-1.5 rounded-full bg-[#DB2777]/20"
+            />
+            <span className="relative grid h-9 w-9 place-items-center rounded-full border-[3px] border-white bg-slate-900 text-white shadow-lg">
+              <Home className="h-4 w-4" aria-hidden="true" />
+            </span>
           </span>
         </Marker>
         {visiblePois.map(poi => (
