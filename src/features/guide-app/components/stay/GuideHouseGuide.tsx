@@ -78,7 +78,7 @@ export function GuideHouseGuide({
           {/* Toute la carte est le lien Maps, sans icône œil (PO 2026-10-18). */}
           {demo ? (
             <div className={RECYCLING_CARD}>
-              <RecyclingCardContent label={m.houseGuide.findRecycling} />
+              <RecyclingCardContent label={m.houseGuide.findRecycling} info={lodging.trashInfo} />
             </div>
           ) : (
             <a
@@ -87,18 +87,9 @@ export function GuideHouseGuide({
               rel="noreferrer"
               className={`${RECYCLING_CARD} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BE185D]`}
             >
-              <RecyclingCardContent label={m.houseGuide.findRecycling} />
+              <RecyclingCardContent label={m.houseGuide.findRecycling} info={lodging.trashInfo} />
             </a>
           )}
-          {/* Spec 077 AC-03-04 (PO 2026-12-11) : infos libres de l'hôte, retours à la ligne conservés. */}
-          {lodging.trashInfo ? (
-            <p
-              data-testid="guide-recycling-info"
-              className={`${STAY_CARD} whitespace-pre-line p-4 text-[14px] leading-[1.5] text-[#202b3a]`}
-            >
-              {lodging.trashInfo}
-            </p>
-          ) : null}
         </div>
       </section>
 
@@ -133,13 +124,27 @@ export function GuideHouseGuide({
   )
 }
 
-function RecyclingCardContent({ label }: { label: string }) {
+/**
+ * Spec 077 AC-03-04 (PO 2026-12-11) : les infos de l'hôte s'affichent dans la carte, sous le
+ * libellé, pour que le voyageur lise l'indication et ouvre la localisation au même endroit.
+ */
+function RecyclingCardContent({ label, info }: { label: string; info?: string | null }) {
   return (
     <>
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] text-black">
         <Recycle className="h-7 w-7 stroke-1" strokeWidth={1} aria-hidden="true" />
       </span>
-      <p className="min-w-0 flex-1 text-[15px] font-semibold text-[#111111]">{label}</p>
+      <span className="flex min-w-0 flex-1 flex-col gap-1 py-1">
+        <span className="text-[15px] font-semibold text-[#111111]">{label}</span>
+        {info ? (
+          <span
+            data-testid="guide-recycling-info"
+            className="whitespace-pre-line text-[13px] font-normal leading-[1.45] text-[#747F92]"
+          >
+            {info}
+          </span>
+        ) : null}
+      </span>
     </>
   )
 }

@@ -32,14 +32,21 @@ it('AC-04-01: demo recycling and address keep external Maps links hidden', () =>
   expect(screen.queryByRole('link', { name: /Ouvrir dans Maps|Trouver le point de recyclage/ })).not.toBeInTheDocument()
 })
 
-it('077 AC-03-04: shows the host recycling info under the Maps card, keeping line breaks', () => {
+it('077 AC-03-04: shows the host recycling info inside the Maps card, under its label, keeping line breaks', () => {
   render(<GuideHouseGuide lodging={buildStayLodging({ trashInfo: 'Bacs au fond du parking.\nVerre à part.' })} onBack={jest.fn()} />)
   const recycling = screen.getByRole('heading', { name: 'Point de tri' }).parentElement!
-  const info = within(recycling).getByTestId('guide-recycling-info')
+  // PO 2026-12-11 : le commentaire est dans la carte de localisation (un seul lien).
+  const card = within(recycling).getByRole('link', { name: /^Trouver le point de recyclage/ })
+  const info = within(card).getByTestId('guide-recycling-info')
   expect(info.textContent).toBe('Bacs au fond du parking.\nVerre à part.')
   expect(info).toHaveClass('whitespace-pre-line')
-  const card = within(recycling).getByRole('link', { name: 'Trouver le point de recyclage' })
-  expect(card.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  expect(within(recycling).getAllByRole('link')).toHaveLength(1)
+})
+
+it('077 AC-03-04: demo card shows the info too, without a link', () => {
+  render(<GuideHouseGuide lodging={buildStayLodging({ trashInfo: 'Derrière la Poste.' })} onBack={jest.fn()} demo />)
+  expect(screen.getByTestId('guide-recycling-info')).toHaveTextContent('Derrière la Poste.')
+  expect(screen.queryByRole('link', { name: /Trouver le point de recyclage/ })).not.toBeInTheDocument()
 })
 
 it('077 AC-03-04: no info block when the host left it empty', () => {

@@ -62,8 +62,8 @@ marron, bleue). Seule la localisation du point de tri reste utile.
 - **AC-03-04** *(amendement PO du 2026-12-11)*: Given l'édition du guide, When la carte
   « Point de tri » s'affiche, Then une zone de texte « Infos complémentaires » (500 caractères
   max, compteur, retours à la ligne permis) suit le champ d'adresse et est enregistrée dans
-  `trash_info` ; Given le guide voyageur, When ce texte existe, Then il s'affiche sous la carte
-  « Trouver le point de recyclage », retours à la ligne conservés, et il est traduit comme
+  `trash_info` ; Given le guide voyageur, When ce texte existe, Then il s'affiche dans la carte
+  « Trouver le point de recyclage », sous son libellé (PO 2026-12-11), retours à la ligne conservés, et il est traduit comme
   `trash_location` (spec 061) ; sans texte, rien ne s'affiche.
 
 ### US-04 — Page Guide
