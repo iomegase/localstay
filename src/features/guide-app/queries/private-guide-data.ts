@@ -68,6 +68,7 @@ export async function getPrivateGuideData(
           emergency_contacts: true,
           useful_services: true,
           trash_location: true,
+          trash_info: true,
           presentation_video_url: true,
           key_box_code: true,
         },
@@ -257,6 +258,7 @@ export async function getPrivateGuideData(
       })),
       usefulNumbers: mapUsefulNumbers(customization?.useful_services),
       trashLocation: customization?.trash_location?.trim() || null,
+      trashInfo: customization?.trash_info?.trim() || null,
       keyBoxCode: customization?.key_box_code?.trim() || null,
       stats: {
         guests: profile?.max_guests ?? null,
@@ -307,6 +309,7 @@ async function localizeToEnglish(
   const { lodging } = data
 
   field('LodgingCustomization', refs.customizationId, 'trash_location', lodging.trashLocation, value => { lodging.trashLocation = value })
+  field('LodgingCustomization', refs.customizationId, 'trash_info', lodging.trashInfo, value => { lodging.trashInfo = value })
   lodging.arrivalInstructions.forEach((step, index) => {
     const id = refs.arrivalIds[index]
     field('LodgingArrivalInstruction', id, 'title', step.title, value => { step.title = value })

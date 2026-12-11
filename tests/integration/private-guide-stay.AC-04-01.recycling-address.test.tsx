@@ -31,3 +31,18 @@ it('AC-04-01: demo recycling and address keep external Maps links hidden', () =>
   expect(screen.queryByTestId('arrival-address')).not.toBeInTheDocument()
   expect(screen.queryByRole('link', { name: /Ouvrir dans Maps|Trouver le point de recyclage/ })).not.toBeInTheDocument()
 })
+
+it('077 AC-03-04: shows the host recycling info under the Maps card, keeping line breaks', () => {
+  render(<GuideHouseGuide lodging={buildStayLodging({ trashInfo: 'Bacs au fond du parking.\nVerre à part.' })} onBack={jest.fn()} />)
+  const recycling = screen.getByRole('heading', { name: 'Point de tri' }).parentElement!
+  const info = within(recycling).getByTestId('guide-recycling-info')
+  expect(info.textContent).toBe('Bacs au fond du parking.\nVerre à part.')
+  expect(info).toHaveClass('whitespace-pre-line')
+  const card = within(recycling).getByRole('link', { name: 'Trouver le point de recyclage' })
+  expect(card.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
+
+it('077 AC-03-04: no info block when the host left it empty', () => {
+  render(<GuideHouseGuide lodging={buildStayLodging()} onBack={jest.fn()} />)
+  expect(screen.queryByTestId('guide-recycling-info')).not.toBeInTheDocument()
+})

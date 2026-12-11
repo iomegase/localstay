@@ -55,9 +55,16 @@ marron, bleue). Seule la localisation du point de tri reste utile.
 - **AC-03-01**: Given l'édition du guide, When elle s'affiche, Then seul le champ
   « Point de tri (adresse ou lien Google Maps) » subsiste ; les bacs disparaissent.
 - **AC-03-02**: Given l'API, When `trash_bins` ou `trash_info` sont envoyés, Then ils sont
-  ignorés.
+  ignorés. *(Amendement PO du 2026-12-11 : `trash_info` est de nouveau accepté, voir AC-03-04 ;
+  `trash_bins` reste ignoré.)*
 - **AC-03-03**: Given le guide voyageur, When la section départ s'affiche, Then seul le lien
   « Voir le point de tri » est proposé si une localisation existe.
+- **AC-03-04** *(amendement PO du 2026-12-11)*: Given l'édition du guide, When la carte
+  « Point de tri » s'affiche, Then une zone de texte « Infos complémentaires » (500 caractères
+  max, compteur, retours à la ligne permis) suit le champ d'adresse et est enregistrée dans
+  `trash_info` ; Given le guide voyageur, When ce texte existe, Then il s'affiche sous la carte
+  « Trouver le point de recyclage », retours à la ligne conservés, et il est traduit comme
+  `trash_location` (spec 061) ; sans texte, rien ne s'affiche.
 
 ### US-04 — Page Guide
 
@@ -83,7 +90,8 @@ marron, bleue). Seule la localisation du point de tri reste utile.
 ## Business Rules
 
 - **BR-01**: Aucune donnée supprimée : les colonnes `welcome_message`, `trash_bins`,
-  `trash_info` restent en base, inutilisées (aucune migration).
+  `trash_info` restent en base, inutilisées (aucune migration). *(2026-12-11 : `trash_info`
+  est réutilisée par AC-03-04, toujours sans migration.)*
 - **BR-02**: Les URL `/customize` et `/showcase` sont conservées (seuls les libellés changent).
 - **BR-03**: Les autres règles de personnalisation (013/054/061) sont inchangées.
 
@@ -99,6 +107,8 @@ Aucun changement de schéma.
 
 `PUT /api/dashboard/lodgings/{id}/customization` : champs `welcome_message`, `trash_bins`,
 `trash_info` retirés du schéma (ignorés s'ils sont envoyés) et de la réponse.
+*(Amendement PO du 2026-12-11 : `trash_info` revient dans la requête et la réponse,
+`string | null`, 500 caractères max — dépassement → 400 `INVALID_BODY`.)*
 
 ---
 
@@ -109,6 +119,7 @@ Aucun changement de schéma.
 | AC-01-01..02 | Cartes logements, libellés Guide / Logement | integration |
 | AC-02-01..03 | Message d'accueil retiré (UI, API, guide) | contract + unit + integration |
 | AC-03-01..03 | Poubelles : localisation seule | contract + unit + integration |
+| AC-03-04 | Point de tri : infos complémentaires (formulaire, API, guide) | contract + integration |
 | AC-04-01..03 | Page Guide en sections + sommaire, barre d'état, libellé Logement | integration |
 
 ---

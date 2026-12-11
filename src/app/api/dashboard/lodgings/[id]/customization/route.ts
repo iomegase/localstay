@@ -181,6 +181,8 @@ const customizationSchema = z.object({
     .transform(value => (value === undefined ? undefined : value && value.length > 0 ? value : null)),
   checkout_instructions: practicalText(4000),
   trash_location: practicalText(500),
+  // Spec 077 AC-03-04 (PO 2026-12-11) : infos libres sur le point de tri.
+  trash_info: practicalText(500),
   house_rules: practicalText(4000),
   emergency_contacts: practicalText(2000),
   useful_services: practicalText(4000),

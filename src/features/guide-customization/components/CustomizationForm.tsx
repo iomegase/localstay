@@ -102,6 +102,7 @@ const VALIDATION_FIELD_LABELS: Record<string, string> = {
   key_box_code: 'Code de la boîte à clés',
   checkout_instructions: 'Consignes de départ',
   trash_location: 'Point de tri',
+  trash_info: 'Point de tri - infos complémentaires',
   house_rules: 'Règlement intérieur',
   emergency_contacts: 'Urgences',
   useful_services: 'Numéros utiles',
@@ -143,6 +144,7 @@ function practicalInfoFrom(source: LodgingCustomizationResponse): PracticalInfoF
     key_box_code: source.key_box_code ?? null,
     checkout_instructions: source.checkout_instructions ?? null,
     trash_location: source.trash_location ?? null,
+    trash_info: source.trash_info ?? null,
     house_rules: source.house_rules ?? null,
     emergency_contacts: source.emergency_contacts ?? null,
     useful_services: source.useful_services ?? null,
@@ -592,7 +594,7 @@ export function CustomizationForm({
               />
             </div>
           </Card>
-          {/* Spec 077 AC-03-01 : seule la localisation du point de tri est conservée. */}
+          {/* Spec 077 AC-03-01 : localisation du point de tri ; AC-03-04 (PO 2026-12-11) : infos libres en plus. */}
           <Card title="Point de tri">
             <TextField
               id="practical-trash_location"
@@ -604,6 +606,27 @@ export function CustomizationForm({
               hint="Le guide propose un bouton « Voir le point de tri »."
               onChange={value => setPracticalField('trash_location', value)}
             />
+            <div className="mt-4 min-w-0 space-y-1.5">
+              <Label htmlFor="practical-trash_info" className="text-[13px] font-semibold text-gray-700">
+                Infos complémentaires
+              </Label>
+              <Textarea
+                id="practical-trash_info"
+                value={practicalInfo.trash_info ?? ''}
+                maxLength={500}
+                placeholder="Ex. : bacs au fond du parking, sortir les poubelles le mardi soir, verre à part."
+                aria-invalid={fieldErrors.trash_info ? true : undefined}
+                data-field-error={fieldErrors.trash_info ? '' : undefined}
+                className={`min-h-[96px] resize-y ${fieldErrors.trash_info ? 'border-rose-400 focus-visible:ring-rose-400' : ''}`}
+                onChange={event => setPracticalField('trash_info', event.target.value)}
+              />
+              {fieldErrors.trash_info ? (
+                <p className="text-xs font-semibold text-rose-600">{fieldErrors.trash_info}</p>
+              ) : null}
+              <p className="text-[11px] text-gray-400">
+                Affiché dans le guide sous le bouton du point de tri · {(practicalInfo.trash_info ?? '').length} / 500
+              </p>
+            </div>
           </Card>
           <Card>
             <UsefulNumbersEditor

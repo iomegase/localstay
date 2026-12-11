@@ -218,6 +218,8 @@ export type GuideLodging = {
   usefulNumbers: GuideUsefulNumber[]
   /** Localisation du point de tri (spec 077 : les bacs ne sont plus proposés). */
   trashLocation: string | null
+  /** Spec 077 AC-03-04 (PO 2026-12-11) : infos libres sur le point de tri. */
+  trashInfo: string | null
   /** Spec 054 AC-02-03 — code de boîte à clés (guide privé uniquement, BR-03). */
   keyBoxCode: string | null
   stats: GuideLodgingStats

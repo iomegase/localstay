@@ -39,6 +39,7 @@ export function buildStayLodging(overrides: Partial<GuideLodging> = {}): GuideLo
     usefulNumbers: [],
     trashBins: [],
     trashLocation: null,
+    trashInfo: null,
     keyBoxCode: '4810',
     stats: { guests: 4, bedrooms: 2, surfaceM2: 52 },
     locationPrecise: true,

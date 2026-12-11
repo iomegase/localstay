@@ -103,6 +103,8 @@ export interface PracticalInfoFields {
   key_box_code: string | null
   checkout_instructions: string | null
   trash_location: string | null
+  /** Spec 077 AC-03-04 (PO 2026-12-11) : infos libres sur le point de tri. */
+  trash_info: string | null
   house_rules: string | null
   emergency_contacts: string | null
   useful_services: string | null
@@ -121,6 +123,7 @@ export const PRACTICAL_INFO_KEYS = [
   'key_box_code',
   'checkout_instructions',
   'trash_location',
+  'trash_info',
   'house_rules',
   'emergency_contacts',
   'useful_services',

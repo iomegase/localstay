@@ -82,7 +82,7 @@ describe('GET/PUT /api/dashboard/lodgings/[id]/customization — 012', () => {
     expect(json.error.code).toBe('FORBIDDEN')
   })
 
-  it('077 AC-02-02 / AC-03-02 : message d’accueil, bacs et texte « déchets » ignorés', async () => {
+  it('077 AC-02-02 / AC-03-02 / AC-03-04 : message d’accueil et bacs ignorés, infos du point de tri conservées', async () => {
     mockSaveCustomization.mockResolvedValue(responseBody)
     const tooManyWords = Array.from({ length: 401 }, () => 'mot').join(' ')
 
@@ -102,8 +102,20 @@ describe('GET/PUT /api/dashboard/lodgings/[id]/customization — 012', () => {
     const input = mockSaveCustomization.mock.calls[0][2]
     expect(input).not.toHaveProperty('welcome_message')
     expect(input).not.toHaveProperty('trash_bins')
-    expect(input).not.toHaveProperty('trash_info')
+    // Spec 077 AC-03-04 (PO 2026-12-11) : les infos libres du point de tri sont de nouveau acceptées.
+    expect(input.trash_info).toBe('Sortir les poubelles le mardi')
     expect(input.trash_location).toBe('Place du marché')
+  })
+
+  it('077 AC-03-04 : infos du point de tri limitées à 500 caractères', async () => {
+    const res = await PUT(
+      makeRequest('PUT', { trash_info: 'a'.repeat(501), category_order: [], featured_pois: [] }),
+      { params: Promise.resolve({ id: 'lodging-1' }) },
+    )
+
+    expect(res.status).toBe(400)
+    const body = await res.json()
+    expect(body.error.code).toBe('INVALID_BODY')
   })
 
   it('AC-02-02: accepts owner_note but strips owner_rating', async () => {

@@ -90,6 +90,15 @@ export function GuideHouseGuide({
               <RecyclingCardContent label={m.houseGuide.findRecycling} />
             </a>
           )}
+          {/* Spec 077 AC-03-04 (PO 2026-12-11) : infos libres de l'hôte, retours à la ligne conservés. */}
+          {lodging.trashInfo ? (
+            <p
+              data-testid="guide-recycling-info"
+              className={`${STAY_CARD} whitespace-pre-line p-4 text-[14px] leading-[1.5] text-[#202b3a]`}
+            >
+              {lodging.trashInfo}
+            </p>
+          ) : null}
         </div>
       </section>
 

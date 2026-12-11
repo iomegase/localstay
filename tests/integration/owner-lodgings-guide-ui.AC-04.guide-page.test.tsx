@@ -57,15 +57,28 @@ describe('077 — page Guide', () => {
     expect(screen.getByLabelText('Point de tri (adresse ou lien Google Maps)')).toHaveValue('Place du marché')
   })
 
-  it('AC-02-02 / AC-03-02 : le formulaire n’envoie plus ces champs', async () => {
+  it('AC-02-02 / AC-03-02 : le formulaire n’envoie plus le message d’accueil ni les bacs', async () => {
     renderForm()
     fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
     await waitFor(() => expect(global.fetch).toHaveBeenCalled())
     const body = JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body)
     expect(body).not.toHaveProperty('welcome_message')
     expect(body).not.toHaveProperty('trash_bins')
-    expect(body).not.toHaveProperty('trash_info')
     expect(body.trash_location).toBe('Place du marché')
+  })
+
+  it('077 AC-03-04 : zone « Infos complémentaires » du point de tri envoyée à l’enregistrement', async () => {
+    renderForm()
+    const textarea = screen.getByLabelText('Infos complémentaires')
+    expect(textarea.tagName).toBe('TEXTAREA')
+    expect(textarea).toHaveAttribute('maxLength', '500')
+    const info = 'Bacs au fond du parking.\nVerre à part.'
+    fireEvent.change(textarea, { target: { value: info } })
+    expect(screen.getByText(new RegExp(`${info.length} / 500`))).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled())
+    const body = JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body)
+    expect(body.trash_info).toBe('Bacs au fond du parking.\nVerre à part.')
   })
 
   it('AC-04-02 : barre d’état — modifié, puis enregistré ; confirmation avant de quitter', async () => {
