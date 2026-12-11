@@ -125,10 +125,11 @@ describe('034-private-guide-app route-aware shell', () => {
     expect(screen.getByRole('heading', { name: 'Arrivée' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Revenir au séjour' }))
 
-    fireEvent.click(screen.getByRole('button', { name: /^Départ/ }))
-    expect(window.location.pathname).toBe('/sejour/logement/depart')
-    expect(screen.getByRole('heading', { name: 'Départ' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Revenir au séjour' }))
+    // Décision PO du 2026-12-11 : la tuile Départ est remplacée par « Sortir », qui ouvre les Coups de cœur.
+    expect(screen.queryByRole('button', { name: /^Départ/ })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /^Sortir/ }))
+    expect(window.location.pathname).toBe('/sejour/coups-de-coeur')
+    fireEvent.click(screen.getByRole('button', { name: 'Accueil' }))
 
     mockPush.mockClear()
     fireEvent.click(screen.getByRole('button', { name: /^Wi-Fi/ }))
