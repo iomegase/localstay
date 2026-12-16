@@ -125,7 +125,7 @@ export default async function BlogListPage({ searchParams }: PageProps) {
         ) : (
           <>
           <section data-testid="blog-grid" className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map(article => (
+            {visibleItems.map((article, index) => (
               <Link
                 key={article.id}
                 href={buildBlogArticlePath(article.slug)}
@@ -142,6 +142,7 @@ export default async function BlogListPage({ searchParams }: PageProps) {
                         src={article.cover.url}
                         alt={article.cover.alt}
                         fill
+                        loading={index < 3 ? 'eager' : 'lazy'}
                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="object-cover transition-opacity group-hover:opacity-90"
                       />
