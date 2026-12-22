@@ -14,6 +14,7 @@ import {
   isPrivateGuideCompatibilityPath,
   isValidLodgingId,
 } from '@/features/seo/lib/route-policy'
+import { guidePreview, wantsGuidePreview } from '@/features/seo/lib/guide-preview'
 import { legacyGuideGoneResponse } from '@/features/seo/lib/legacy-guide-gone'
 import { isMaintenanceBlockedPath, isMaintenanceEnvironment, MAINTENANCE_PATH } from '@/features/maintenance/lib/maintenance'
 import { isMaintenanceEnabled } from '@/features/maintenance/queries/maintenance'
@@ -103,6 +104,12 @@ export async function proxy(request: NextRequest) {
   // === Espace hôte (auth) + écran de blocage : toujours accessibles ===
   if (BYPASS_PREFIXES.some(prefix => path === prefix || path.startsWith(`${prefix}/`))) {
     return response
+  }
+
+  // 042 AC-03-06 : un aperçu ne doit jamais ouvrir de séjour.
+  if ((isGuideCityLanding(path) || path === '/sejour') && wantsGuidePreview(request)) {
+    const id = request.nextUrl.searchParams.get('lodging')
+    if (isValidLodgingId(id)) return guidePreview(request, id)
   }
 
   // === Entrée directe /sejour?lodging= (start_url du guide installé, spec 059 AC-01-02) ===

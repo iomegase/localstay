@@ -593,3 +593,25 @@ originales (`images.unoptimized = true`) pour éviter le rejet des adresses DNS6
 `unoptimized = false` : optimisation responsive inchangée. Ne pas activer
 `dangerouslyAllowLocalIP`, ne pas modifier le DNS système ni les dépendances.
 Modèle, contenu et composants inchangés ; redémarrage du serveur dev requis.
+
+## Amendement approuvé — Aperçu du guide (PO 2026-12-22, option A)
+
+US-03 — Le voyageur reconnaît son logement dans l'aperçu du lien partagé.
+
+- **AC-03-06** — Pour les requêtes GET/HEAD d'aperçu identifiables sur
+  `/guide/{ville}?lodging={uuid}` ou `/sejour?lodging={uuid}`, répondre avant
+  toute redirection par du HTML 200 Open Graph en français, sans cookie,
+  scan, activation du séjour, identifiant privé ou jeton dans le HTML.
+  Ne pas remplacer le lien partagé par une URL de réservation. Conserver
+  noindex, nofollow, noarchive et no-store. Les navigateurs gardent leur parcours.
+  Utiliser le titre public avec « Bienvenue », la ville et la couverture de
+  la fiche publiée (028), logement et ville actifs, non supprimés. Si la
+  ville demandée diffère ou si la fiche manque, aperçu générique MyStay.
+- **AC-03-07** — Ressource publique GET /logements/{lodging-slug}/guide.jpg,
+  JPEG 1200 × 630 de la couverture publique (sinon première photo publique),
+  sans exposer le chemin de stockage contenant l'identifiant du séjour.
+  Vérifier la publication à chaque lecture. Source limitée aux photos de
+  logement du stockage public MyStay. Repli visuel MyStay si indisponible.
+  Aucun changement de schéma, de page visible ou d'autorisation de séjour.
+
+Validation par tests d'intégration du proxy et du rendu JPEG.
