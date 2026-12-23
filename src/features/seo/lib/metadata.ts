@@ -94,6 +94,10 @@ export function homeMetadata(): Metadata {
 
     description,
 
+    other: {
+      'business-profile-verification': '18vN29z3f5ztKycSL8dDBeHDdGp80j4jYMeLSYzxNa0',
+    },
+
     alternates: {
       canonical: path,
     },

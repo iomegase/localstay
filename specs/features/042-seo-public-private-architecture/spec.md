@@ -594,6 +594,14 @@ originales (`images.unoptimized = true`) pour éviter le rejet des adresses DNS6
 `dangerouslyAllowLocalIP`, ne pas modifier le DNS système ni les dépendances.
 Modèle, contenu et composants inchangés ; redémarrage du serveur dev requis.
 
+## Amendement approuvé — Vérification ChatGPT Business Hub (PO 2026-12-23)
+
+**US-05 / AC-05-07** — La page d’accueil publique `/` émet une seule balise
+meta `business-profile-verification` avec la valeur publique fournie par le
+propriétaire pour ChatGPT Business Hub. La balise est propre à l’accueil,
+sans modification du titre, du canonical, des aperçus ou du contenu visible.
+Validation par test unitaire des métadonnées.
+
 ## Amendement approuvé — Aperçu du guide (PO 2026-12-22, option A)
 
 US-03 — Le voyageur reconnaît son logement dans l'aperçu du lien partagé.
